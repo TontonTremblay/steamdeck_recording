@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "ffmpeg": "^0.0.4",
+    "sublime": "^1.2.1"
+  }
+}

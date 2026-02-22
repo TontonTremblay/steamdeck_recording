@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Steam Deck Recording Studio</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <div class="hero">
+        <h1>Steam Deck Recording Studio</h1>
+        <p>Pick recordings, trim clips, arrange a timeline, and stitch them together.</p>
+      </div>
+    </header>
+
+    <main>
+      <section class="card" id="recordings-panel">
+        <div class="section-header">
+          <div>
+            <h2>1. Choose recordings</h2>
+            <p>Use the filters to locate the Steam Deck DASH folders you want to include.</p>
+          </div>
+          <div class="actions">
+            <button id="refreshRecordings">Refresh list</button>
+          </div>
+        </div>
+        <div class="filters">
+          <label>
+            Game filter
+            <input type="text" id="gameFilter" placeholder="e.g. Cairn" />
+          </label>
+          <label class="checkbox">
+            <input type="checkbox" id="includeClips" /> Include manual clips
+          </label>
+          <label>
+            Steam userdata path
+            <input type="text" id="userdataPath" placeholder="~/\.local/share/Steam/userdata" />
+          </label>
+        </div>
+        <div class="selection-tools">
+          <div id="recordingsSummary">No recordings loaded yet.</div>
+          <div class="buttons">
+            <button id="selectAll">Select all</button>
+            <button id="clearSelection" class="ghost">Clear selection</button>
+          </div>
+        </div>
+        <div class="table-wrapper">
+          <table id="recordingsTable">
+            <thead>
+              <tr>
+                <th>Select</th>
+                <th>Game</th>
+                <th>Type</th>
+                <th>Start</th>
+                <th>Duration</th>
+                <th>Size</th>
+                <th>Preview</th>
+                <th>Start (s)</th>
+                <th>End (s)</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td colspan="10" class="placeholder">Use "Refresh list" to scan your recordings.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="preview-panel">
+          <video id="previewPlayer" controls preload="metadata"></video>
+          <img id="previewImage" alt="Recording thumbnail" />
+          <div id="previewStatus">Select a recording to generate a 30-second preview.</div>
+        </div>
+      </section>
+
+      <div class="side-column">
+        <section class="card" id="timeline-panel">
+          <div class="section-header">
+            <div>
+              <h2>2. Arrange timeline</h2>
+              <p>Selected clips appear here. Reorder them, tweak trims, or remove recordings entirely.</p>
+            </div>
+          </div>
+          <div class="timeline-container">
+            <ol id="timelineList" class="timeline-list">
+              <li class="placeholder">Select recordings above to build the timeline.</li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="card" id="process-panel">
+          <div class="section-header">
+            <div>
+              <h2>3. Stitch &amp; export</h2>
+              <p>Clips are concatenated in the timeline order.</p>
+            </div>
+          </div>
+          <div class="form-grid">
+            <label>
+              Output MP4 path
+              <input type="text" id="outputPath" placeholder="~/Videos/steamdeck_compilation.mp4" />
+            </label>
+            <label class="checkbox">
+              <input type="checkbox" id="keepTemp" /> Keep intermediate MP4 files
+            </label>
+          </div>
+          <button id="startProcess" class="primary">Generate video</button>
+          <div class="status-block">
+            <div id="processStatus">Waiting to start.</div>
+            <pre id="processLogs" class="log">No job yet.</pre>
+          </div>
+        </section>
+      </div>
+
+    </main>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
